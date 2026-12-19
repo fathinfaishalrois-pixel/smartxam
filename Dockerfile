@@ -16,6 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j"$(nproc)" bcmath exif gd intl opcache pdo_pgsql zip \
     && a2enmod rewrite headers \
+    && printf 'upload_max_filesize=20M\npost_max_size=22M\nmemory_limit=256M\nmax_execution_time=120\n' > /usr/local/etc/php/conf.d/smartxam.ini \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
