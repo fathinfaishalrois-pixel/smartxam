@@ -10,7 +10,7 @@ $password = getenv('DB_PASSWORD') ?: '';
 $sslmode = getenv('DB_SSLMODE') ?: 'require';
 
 if ($host === '' || $password === '') {
-    fwrite(STDERR, "Database connection variables are incomplete.\n");
+    fwrite(STDERR, "Database connection variables are incomplete.\\n");
     exit(1);
 }
 
@@ -30,9 +30,12 @@ $pdo = new PDO($dsn, $username, $password, [
 // Serialize migrations when Vercel starts multiple container instances together.
 $pdo->query('SELECT pg_advisory_lock(42117, 121)');
 
+$status = 0;
+
 try {
     passthru(PHP_BINARY . ' artisan migrate --force', $status);
-    exit($status);
 } finally {
     $pdo->query('SELECT pg_advisory_unlock(42117, 121)');
 }
+
+exit($status);
