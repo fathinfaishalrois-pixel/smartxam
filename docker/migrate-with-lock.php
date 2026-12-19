@@ -2,12 +2,29 @@
 
 declare(strict_types=1);
 
-$host = getenv('DB_HOST') ?: '';
-$port = getenv('DB_PORT') ?: '5432';
-$database = getenv('DB_DATABASE') ?: 'postgres';
-$username = getenv('DB_USERNAME') ?: 'postgres';
-$password = getenv('DB_PASSWORD') ?: '';
-$sslmode = getenv('DB_SSLMODE') ?: 'require';
+$databaseUrl = getenv('DB_URL') ?: '';
+if ($databaseUrl !== '') {
+    $parts = parse_url($databaseUrl);
+    if (!is_array($parts) || empty($parts['host']) || empty($parts['user']) || !array_key_exists('pass', $parts)) {
+        fwrite(STDERR, "DB_URL is not a valid PostgreSQL connection URL.\\n");
+        exit(1);
+    }
+
+    $host = $parts['host'];
+    $port = (string) ($parts['port'] ?? 5432);
+    $database = ltrim((string) ($parts['path'] ?? '/postgres'), '/');
+    $username = rawurldecode($parts['user']);
+    $password = rawurldecode($parts['pass']);
+    parse_str((string) ($parts['query'] ?? ''), $query);
+    $sslmode = (string) ($query['sslmode'] ?? getenv('DB_SSLMODE') ?: 'require');
+} else {
+    $host = getenv('DB_HOST') ?: '';
+    $port = getenv('DB_PORT') ?: '5432';
+    $database = getenv('DB_DATABASE') ?: 'postgres';
+    $username = getenv('DB_USERNAME') ?: 'postgres';
+    $password = getenv('DB_PASSWORD') ?: '';
+    $sslmode = getenv('DB_SSLMODE') ?: 'require';
+}
 
 if ($host === '' || $password === '') {
     fwrite(STDERR, "Database connection variables are incomplete.\\n");
