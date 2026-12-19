@@ -26,8 +26,8 @@ Enable required extensions in the `php.ini` used by the CLI. PHP CLI may use a d
 Replace the URL with the actual GitHub repository URL:
 
 ```bash
-git clone https://github.com/USERNAME/ai-smart-exam.git
-cd ai-smart-exam
+git clone https://github.com/fathinfaishalrois-pixel/smartxam.git
+cd smartxam
 ```
 
 ## 3. Install PHP dependencies
