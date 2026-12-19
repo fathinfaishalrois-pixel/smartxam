@@ -1,0 +1,16 @@
+Tambahkan method berikut ke App\Models\User yang sudah ada (jangan replace model User):
+
+public function questionSets()
+{
+    return $this->hasMany(\App\Models\QuestionSet::class);
+}
+
+public function exams()
+{
+    return $this->hasMany(\App\Models\Exam::class);
+}
+
+public function attempts()
+{
+    return $this->hasMany(\App\Models\Attempt::class);
+}
