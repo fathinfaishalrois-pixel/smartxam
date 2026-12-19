@@ -35,8 +35,8 @@ AI Smart Exam helps users manage question sets, take practice exams, review resu
 See [docs/en/INSTALLATION.md](docs/en/INSTALLATION.md) for Windows/Laragon, Linux, and macOS instructions.
 
 ```bash
-git clone https://github.com/USERNAME/ai-smart-exam.git
-cd ai-smart-exam
+git clone https://github.com/fathinfaishalrois-pixel/smartxam.git
+cd smartxam
 composer install
 ```
 
@@ -51,7 +51,7 @@ php artisan optimize:clear
 php artisan serve
 ```
 
-Open `http://127.0.0.1:8000`, create a local account, and sign in. Replace `USERNAME` and the repository name in the clone command with the actual GitHub repository details.
+Open `http://127.0.0.1:8000`, create a local account, and sign in. The clone command above already points to the official `fathinfaishalrois-pixel/smartxam` repository.
 
 ## Convert PDF questions into an import-ready file
 
