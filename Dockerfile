@@ -28,8 +28,8 @@ RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoload
     && chown -R www-data:www-data storage bootstrap/cache
 
 COPY --from=assets /app/public/build ./public/build
-RUN sed -ri 's!/var/www/html!/${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/000-default.conf \
-    && printf '\n<Directory "${APACHE_DOCUMENT_ROOT}">\n    AllowOverride All\n    Require all granted\n</Directory>\n' >> /etc/apache2/apache2.conf
+RUN sed -ri "s!/var/www/html!$APACHE_DOCUMENT_ROOT!g" /etc/apache2/sites-available/000-default.conf \
+    && printf '\n<Directory "%s">\n    AllowOverride All\n    Require all granted\n</Directory>\n' "$APACHE_DOCUMENT_ROOT" >> /etc/apache2/apache2.conf
 
 COPY docker/start.sh /usr/local/bin/smartxam-start
 RUN chmod 755 /usr/local/bin/smartxam-start
