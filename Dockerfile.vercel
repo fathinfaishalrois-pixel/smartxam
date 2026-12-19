@@ -1,14 +1,6 @@
-# Build Laravel's Vite assets
-FROM node:22-alpine AS assets
-WORKDIR /app
-COPY package.json ./
-RUN npm install --no-audit --no-fund
-COPY vite.config.js ./
-COPY resources ./resources
-COPY public ./public
-RUN npm run build
-
-# PHP 8.3 + Apache HTTP server for Vercel Container Runtime
+# Laravel 13 / PHP 8.3 container for Vercel Container Runtime.
+# SmartXam serves its checked-in CSS/JS directly from public/ai-smart-exam,
+# so this deployment intentionally does not run the stale Vite entrypoint.
 FROM php:8.3-apache
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
@@ -28,7 +20,6 @@ RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoload
     && mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache
 
-COPY --from=assets /app/public/build ./public/build
 RUN sed -ri "s!/var/www/html!$APACHE_DOCUMENT_ROOT!g" /etc/apache2/sites-available/000-default.conf \
     && printf '\n<Directory "%s">\n    AllowOverride All\n    Require all granted\n</Directory>\n' "$APACHE_DOCUMENT_ROOT" >> /etc/apache2/apache2.conf
 
