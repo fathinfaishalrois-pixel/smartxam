@@ -31,8 +31,8 @@ Aktifkan ekstensi yang diperlukan pada `php.ini` yang digunakan CLI, lalu restar
 Ganti URL dengan alamat repository GitHub yang sebenarnya:
 
 ```bash
-git clone https://github.com/USERNAME/ai-smart-exam.git
-cd ai-smart-exam
+git clone https://github.com/fathinfaishalrois-pixel/smartxam.git
+cd smartxam
 ```
 
 ## 3. Install dependency PHP
