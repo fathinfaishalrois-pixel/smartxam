@@ -35,8 +35,8 @@ AI Smart Exam membantu pengguna mengelola paket soal, mengerjakan latihan, melih
 Panduan lengkap untuk Windows/Laragon, Linux, dan macOS ada di [docs/id/INSTALLATION.md](docs/id/INSTALLATION.md).
 
 ```bash
-git clone https://github.com/USERNAME/ai-smart-exam.git
-cd ai-smart-exam
+git clone https://github.com/fathinfaishalrois-pixel/smartxam.git
+cd smartxam
 composer install
 ```
 
@@ -51,7 +51,7 @@ php artisan optimize:clear
 php artisan serve
 ```
 
-Buka `http://127.0.0.1:8000`, buat akun lokal, lalu masuk ke aplikasi. Ganti `USERNAME` dan nama repository pada perintah clone sesuai alamat repository sebenarnya.
+Buka `http://127.0.0.1:8000`, buat akun lokal, lalu masuk ke aplikasi. Perintah clone di atas sudah mengarah ke repository resmi `fathinfaishalrois-pixel/smartxam`.
 
 ## Mengubah PDF menjadi soal siap impor
 
