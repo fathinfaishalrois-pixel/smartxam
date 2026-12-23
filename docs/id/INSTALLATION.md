@@ -28,12 +28,14 @@ Aktifkan ekstensi yang diperlukan pada `php.ini` yang digunakan CLI, lalu restar
 
 ## 2. Clone repository
 
-Ganti URL dengan alamat repository GitHub yang sebenarnya:
+Jalankan perintah berikut untuk mengunduh repository resmi AI Smart Exam:
 
 ```bash
 git clone https://github.com/fathinfaishalrois-pixel/smartxam.git
 cd smartxam
 ```
+
+Jika repository disalin ke fork atau mirror, gunakan URL clone milik salinan tersebut.
 
 ## 3. Install dependency PHP
 
